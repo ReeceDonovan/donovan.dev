@@ -17,20 +17,15 @@ export default function Image() {
   return new ImageResponse(
     (
       // ImageResponse JSX element
-      <div
+      <img
+        src='https://github.com/ReeceDonovan.png'
+        alt='Profile Picture'
         style={{
-          fontSize: 128,
-          background: 'white',
           width: '100%',
           height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          objectFit: 'cover', // Ensures the image covers the area without stretching.
         }}
-      >
-        {/* TODO: Generate a more interesting image, not just text */}
-        Reece Donovan
-      </div>
+      />
     ),
     // ImageResponse options
     {
