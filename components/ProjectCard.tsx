@@ -12,9 +12,9 @@ export default function ProjectCard({ project }: Props) {
   return (
     <article
       aria-label='Project Card'
-      className='flex flex-col rounded-lg items-center justify-center space-y-7 flex-shrink-0 w-[calc(100vw-5rem)] md:w-[600px] xl:w-[1200px] snap-center bg-[#292929] p-10 hover:opacity-100 opacity-40 cursor-pointer transition-opacity duration-200 overflow-x-hidden overflow-y-scroll scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-primary/50 h-fit md:h-[calc(100vh-16rem)]'
+      className='flex flex-col rounded-lg items-center justify-items-center space-y-7 flex-shrink-0 w-[calc(100vw-5rem)] md:w-[600px] xl:w-[1200px] snap-center bg-[#292929] p-10 hover:opacity-100 opacity-40 cursor-pointer transition-opacity duration-200 overflow-x-hidden overflow-y-scroll scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-primary/50 flex-grow h-full'
     >
-      <div className='flex-shrink-0 snap-center flex flex-col space-y-5 items-center p-5 md:p-12'>
+      <div className='flex-shrink snap-center flex flex-col space-y-5 items-center p-5 md:p-12 flex-grow'>
         <figure>
           <motion.img
             initial={{ y: -100, opacity: 0 }}

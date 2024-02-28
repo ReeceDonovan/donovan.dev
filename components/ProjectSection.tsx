@@ -38,7 +38,7 @@ export default function ProjectSection({ projects }: Props) {
       </h3>
 
       <div
-        className='w-full max-w-fit flex space-x-5 overflow-x-scroll p-5 pt-16 md:px-10 md:pt-10 md:pb-14 snap-x snap-mandatory scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-primary/50 h-[calc(100dvh-16rem)] md:overflow-y-hidden'
+        className='w-full max-w-fit flex space-x-5 overflow-x-scroll p-5 pt-20 md:px-10 md:pt-28 md:pb-14 snap-x snap-mandatory scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-primary/50 h-[calc(100dvh-7rem)] md:overflow-y-hidden'
         tabIndex={0}
         aria-label='List of projects'
       >
