@@ -41,14 +41,22 @@ export default function ProjectCard({ project }: Props) {
                 : 'Technology Logo';
 
               return (
-                <Image
+                <div
                   key={tech._id}
-                  width={40}
-                  height={40}
-                  className='h-10 w-10 rounded-full'
-                  src={techLogoUrl}
-                  alt={techLogoAltText}
-                />
+                  className='relative flex flex-col items-center group'
+                >
+                  <Image
+                    key={tech._id}
+                    width={40}
+                    height={40}
+                    className='h-10 w-10 rounded-full'
+                    src={techLogoUrl}
+                    alt={techLogoAltText}
+                  />
+                  <span className='absolute bottom-0 mb-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out bg-[#2e2e2e] text-white text-sm px-4 py-2 rounded shadow-lg translate-y-[5rem] translate-x-0.5'>
+                    {tech?.title}
+                  </span>
+                </div>
               );
             })}
           </div>
