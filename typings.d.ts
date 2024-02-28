@@ -17,6 +17,7 @@ export interface Experience extends SanityBase {
   isCurrentPosition: boolean;
   technologies: Skill[];
   points: string[];
+  linkToCompany: string;
 }
 
 export interface PageInfo extends SanityBase {

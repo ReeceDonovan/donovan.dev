@@ -61,5 +61,10 @@ export default defineType({
       type: 'array',
       of: [{ type: 'string' }],
     }),
+    defineField({
+      name: 'linkToCompany',
+      title: 'LinkToCompany',
+      type: 'url',
+    }),
   ],
 });
