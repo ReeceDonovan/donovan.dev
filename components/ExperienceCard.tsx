@@ -36,7 +36,14 @@ export default function ExperienceCard({ experience }: Props) {
           {experience?.jobTitle}
         </h4>
         <p className='font-bold text-base md:text-2xl mt-1'>
-          {experience?.company}
+          <a
+            href={experience?.linkToCompany}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='underline decoration-primary/50 hover:text-primary'
+          >
+            {experience?.company}
+          </a>
         </p>
 
         <p className='uppercase py-3 md:py-5 text-gray-300 hover:text-primary/60 transition-all duration-300 text-base'>
