@@ -12,7 +12,7 @@ export default function ExperienceCard({ experience }: Props) {
   return (
     <article
       aria-label='Experience Card'
-      className='flex flex-col rounded-lg items-center space-y-7 flex-shrink-0 w-[calc(100dvw-5rem)] md:w-[600px] xl:w-[900px] snap-center bg-[#292929] p-10 hover:opacity-100 opacity-40 cursor-pointer transition-opacity duration-200 overflow-hidden'
+      className='flex flex-col rounded-lg items-center space-y-7 flex-shrink-0 w-[calc(100vw-5rem)] md:w-[600px] xl:w-[900px] snap-center bg-[#292929] p-10 hover:opacity-100 opacity-40 cursor-pointer transition-opacity duration-200 overflow-hidden'
     >
       <figure>
         <motion.img
@@ -55,21 +55,28 @@ export default function ExperienceCard({ experience }: Props) {
 
         <div className='flex flex-wrap justify-center md:justify-start mb-2'>
           {experience?.technologies?.map((tech) => (
-            <Image
+            <div
               key={tech._id}
-              width={40}
-              height={40}
-              className='h-8 w-8 md:h-11 md:w-11 rounded-full p-0.5 mr-2 md:mr-4 mb-1'
-              src={
-                urlForImage(tech?.image)
-                  .size(128, 128)
-                  .fit('min')
-                  .quality(3)
-                  .blur(10)
-                  .url() ?? ''
-              }
-              alt={tech?.title ? `${tech.title} Logo` : 'Technology Logo'}
-            />
+              className='relative flex flex-col items-center group'
+            >
+              <Image
+                width={40}
+                height={40}
+                className='h-8 w-8 md:h-11 md:w-11 rounded-full p-0.5 mr-2 md:mr-4 mb-1'
+                src={
+                  urlForImage(tech?.image)
+                    .size(128, 128)
+                    .fit('min')
+                    .quality(3)
+                    .blur(10)
+                    .url() ?? ''
+                }
+                alt={tech?.title ? `${tech.title} Logo` : 'Technology Logo'}
+              />
+              <span className='absolute bottom-0 mb-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out bg-[#2e2e2e] text-white text-sm px-4 py-2 rounded shadow-lg translate-y-[4.8rem] -translate-x-2'>
+                {tech?.title}
+              </span>
+            </div>
           ))}
         </div>
 
