@@ -30,7 +30,14 @@ export default function ProjectCard({ project }: Props) {
 
         <div className='space-y-10 px-0 md:px-10 max-w-6xl'>
           <h4 className='text-4xl font-semibold text-center'>
-            {project?.title}
+            <a
+              href={project?.linkToProject}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='underline decoration-primary/50 hover:text-primary'
+            >
+              {project?.title}
+            </a>
           </h4>
 
           <div className='flex items-center space-x-2 justify-center'>
