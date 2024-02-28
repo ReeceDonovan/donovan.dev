@@ -8,7 +8,6 @@ interface SkillProps {
 }
 
 export default function SkillItem({ skill }: SkillProps) {
-  const progress = skill?.progress ?? 0;
   const skillLogoAltText = skill?.title ? `${skill.title} Logo` : 'Logo';
   const skillLogoUrl = urlForImage(skill?.image)
     .size(256, 256)
@@ -18,10 +17,6 @@ export default function SkillItem({ skill }: SkillProps) {
 
   return (
     <div className='relative flex flex-col items-center group'>
-      <div className='absolute bottom-full mb-1 opacity-0 group-hover:opacity-80 transition-opacity duration-300 ease-in-out bg-white text-black text-sm px-4 py-2 rounded shadow-lg z-10'>
-        {skill?.title}
-      </div>
-
       <figure className='relative flex cursor-pointer w-fit'>
         <Image
           src={skillLogoUrl}
@@ -33,12 +28,9 @@ export default function SkillItem({ skill }: SkillProps) {
 
         <figcaption className='absolute opacity-0 group-hover:opacity-90 transition duration-300 ease-in-out group-hover:bg-white group-hover:bg-opacity-60 h-24 w-24 md:w-32 md:h-32 xl:w-40 xl:h-40 rounded-full z-0 max-h-full max-w-full my-2'>
           <div className='flex items-center justify-center h-full w-full'>
-            <p className='text-3xl font-bold text-black opacity-100 min-w-24'>
-              {progress}%
+            <p className='text-2xl font-bold text-black opacity-100'>
+              {skill?.title}
             </p>
-            <span className='sr-only'>
-              {skill?.title} skill level is {progress} percent
-            </span>
           </div>
         </figcaption>
       </figure>
