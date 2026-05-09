@@ -12,8 +12,8 @@ export interface Experience extends SanityBase {
   jobTitle: string;
   companyImage: Image;
   company: string;
-  dateStarted: date;
-  dateEnded: date;
+  dateStarted: string;
+  dateEnded: string;
   isCurrentPosition: boolean;
   technologies: Skill[];
   points: string[];
