@@ -10,7 +10,7 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'dfpf2lke3ljnm.cloudfront.net',
+        hostname: process.env.NEXT_PUBLIC_AWS_CLOUDFRONT_DOMAIN,
         port: '',
         pathname: '/**',
       },
