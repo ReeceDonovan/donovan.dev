@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { awsCloudFrontDomain } from '@/aws_s3/env';
 import { listBucketObjects } from '@/aws_s3/utils';
 
-export const revalidate = 60 * 20; // 20 minutes
+export const revalidate = 86400; // 24 hours — harmonize with portfolio page
 
 // Create types for the data we'll receive from the API
 type GalleryImage = {

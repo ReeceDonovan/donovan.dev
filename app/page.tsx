@@ -16,6 +16,8 @@ import {
 } from '@/sanity/utils';
 import { ArrowUpCircleIcon } from '@heroicons/react/24/outline';
 
+export const revalidate = 86400; // 24 hours — portfolio content changes rarely
+
 const metadataValues = {
   title: 'Reece Donovan - Software Engineer & Computer Science Graduate',
   description:
