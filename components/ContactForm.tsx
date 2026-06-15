@@ -36,7 +36,7 @@ export default function ContactForm({ contactEmail: recipient }: Props) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className='flex flex-col space-y-2 w-fit mx-auto'
+      className='flex flex-col space-y-2 w-full mx-auto'
     >
       <label className='hidden' htmlFor='name'>
         Name
@@ -61,16 +61,25 @@ export default function ContactForm({ contactEmail: recipient }: Props) {
       />
       {errors.email && <p>{errors.email.message}</p>}
 
+      <label className='hidden' htmlFor='subject'>
+        Subject
+      </label>
       <input
+        id='subject'
         placeholder='Subject'
         className={style}
         type='text'
         {...register('subject')}
       />
 
+      <label className='hidden' htmlFor='message'>
+        Message
+      </label>
       <textarea
+        id='message'
         placeholder='Message'
         className={style}
+        rows={5}
         {...register('message')}
       />
 

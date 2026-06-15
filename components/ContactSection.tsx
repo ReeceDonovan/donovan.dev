@@ -8,12 +8,12 @@ type Props = {
 
 export default function ContactSection({ info }: Props) {
   return (
-    <div className='h-[calc(100dvh)] relative flex flex-col text-center md:text-left md:flex-row max-w-7xl px-10 justify-evenly mx-auto items-center'>
+    <div className='min-h-[calc(100dvh)] relative flex flex-col text-center md:text-left md:flex-row max-w-7xl px-10 justify-evenly mx-auto items-center py-28 md:py-0'>
       <h3 className='absolute top-20 md:top-24 uppercase tracking-[10px] md:tracking-[20px] text-gray-500 text-xl md:text-2xl pl-3'>
         Contact
       </h3>
 
-      <div className='flex flex-col space-y-9 max-w-[calc(100dvw-5rem)] mt-16 '>
+      <div className='flex flex-col space-y-9 w-full max-w-[calc(100dvw-5rem)]'>
         <h4 className='text-xl md:text-4xl font-semibold text-center mx-auto md:w-4/5'>
           I&apos;m always up for a chat, whether it be about a new project or
           just to say hi.

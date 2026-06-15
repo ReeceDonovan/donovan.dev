@@ -33,12 +33,13 @@ export default function ProjectSection({ projects }: Props) {
       transition={{ duration: 1.5 }}
       className='h-[calc(100dvh)] relative flex overflow-hidden flex-col text-left md:flex-row max-w-full justify-evenly mx-auto items-center z-0'
     >
-      <h3 className='absolute top-24 uppercase tracking-[20px] text-gray-500 text-2xl'>
+      <h3 className='absolute top-20 md:top-24 uppercase tracking-[10px] md:tracking-[20px] text-gray-500 text-xl md:text-2xl pl-3'>
+        <span className='sr-only'>Section Title:</span>
         Projects
       </h3>
 
       <div
-        className='w-full max-w-fit flex space-x-5 overflow-x-scroll p-5 pt-20 md:px-10 md:pt-28 md:pb-14 snap-x snap-mandatory scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-primary/50 h-[calc(100dvh-7rem)] md:overflow-y-hidden'
+        className='w-full max-w-fit flex gap-5 overflow-x-scroll p-5 pt-20 md:px-10 md:pt-28 md:pb-10 snap-x snap-mandatory scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-primary/50 h-[calc(100dvh-7rem)]'
         tabIndex={0}
         aria-label='List of projects'
       >
