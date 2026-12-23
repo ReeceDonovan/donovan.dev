@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import { Metadata, Viewport } from 'next';
 
 import AboutSection from '@/components/AboutSection';
 import ContactSection from '@/components/ContactSection';
@@ -32,12 +32,15 @@ const metadataValues = {
   email: 'reecedonovan99@gmail.com',
 };
 
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+};
+
 export const metadata: Metadata = {
   title: metadataValues.title,
   description: metadataValues.description,
   authors: [{ name: 'Reece Donovan', url: 'https://github.com/ReeceDonovan/' }],
   keywords: metadataValues.keywords,
-  colorScheme: 'dark',
   // Open Graph protocol metadata
   openGraph: {
     title: metadataValues.title,
