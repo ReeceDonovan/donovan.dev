@@ -21,7 +21,7 @@ export default function ContactForm({ contactEmail: recipient }: Props) {
   } = useForm<Inputs>();
 
   const style =
-    'contactInput text-center md:text-left placeholder:text-center md:placeholder-left';
+    'contactInput text-center md:text-left placeholder:text-center md:placeholder:text-left';
 
   const onSubmit: SubmitHandler<Inputs> = (formData) => {
     const emailBody = `${
@@ -85,7 +85,7 @@ export default function ContactForm({ contactEmail: recipient }: Props) {
 
       <button
         type='submit'
-        className='bg-primary/60 hover:bg-primary/80 py-3 px-10 rounded-md text-black font-bold text-lg'
+        className='bg-primary hover:bg-primary/80 py-3 px-10 rounded-md text-black font-bold text-lg'
       >
         Submit
       </button>
