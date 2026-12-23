@@ -8,7 +8,8 @@ type Props = {
   experience: Experience;
 };
 
-const formatMonth = (date: string) =>
+const formatMonth = (date?: string) =>
+  date &&
   new Date(date).toLocaleDateString('en-IE', {
     month: 'short',
     year: 'numeric',
@@ -28,7 +29,7 @@ export default function ExperienceCard({ experience }: Props) {
       />
 
       <div className='min-w-0 flex-1 space-y-3'>
-        <div className='grid gap-x-6 gap-y-1 lg:grid-flow-col lg:grid-rows-2 lg:grid-cols-[minmax(50%,1fr)_auto] items-center'>
+        <div className='grid grid-cols-1 gap-x-6 gap-y-1 lg:grid-flow-col lg:grid-rows-2 lg:grid-cols-[minmax(50%,1fr)_auto] items-center'>
           <h3 className='text-lg md:text-2xl font-semibold tracking-tight'>
             {experience.jobTitle}
           </h3>
@@ -45,10 +46,12 @@ export default function ExperienceCard({ experience }: Props) {
           <p className='lg:justify-self-end text-gray-400 text-xs md:text-sm uppercase tracking-widest'>
             <time dateTime={dateStarted}>{formatMonth(dateStarted)}</time>
             {' – '}
-            {dateEnded && !isCurrentPosition ? (
-              <time dateTime={dateEnded}>{formatMonth(dateEnded)}</time>
+            {isCurrentPosition ? (
+              <span className='rounded bg-primary px-1.5 py-px font-semibold text-black'>
+                Present
+              </span>
             ) : (
-              'Present'
+              <time dateTime={dateEnded}>{formatMonth(dateEnded)}</time>
             )}
           </p>
 

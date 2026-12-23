@@ -8,7 +8,7 @@ export async function getExperiences(): Promise<Experience[]> {
   const experiencesQuery = groq`
     *[_type == "experience"] | order(dateEnded desc, isCurrentPosition desc) {
       ...,
-      technologies[]->
+      "technologies": coalesce(technologies[defined(@->_id)]->, [])
     }
   `;
 
@@ -30,7 +30,7 @@ export async function getProjects(): Promise<Project[]> {
   const projectsQuery = groq`
     *[_type == "project"] {
       ...,
-      technologies[]->
+      "technologies": coalesce(technologies[defined(@->_id)]->, [])
     }
   `;
 

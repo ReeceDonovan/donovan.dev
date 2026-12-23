@@ -5,7 +5,7 @@ import { urlForImage } from '@/sanity/lib/image';
 
 type Props = {
   image?: SanityImage;
-  name: string;
+  name?: string;
   size: number;
   className?: string;
 };
@@ -21,7 +21,7 @@ export default function Logo({ image, name, size, className = '' }: Props) {
   return (
     <Image
       src={src}
-      alt={`${name} logo`}
+      alt={name ? `${name} logo` : 'Logo'}
       width={size}
       height={size}
       style={{ width: size, height: size }}
