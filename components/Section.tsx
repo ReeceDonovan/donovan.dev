@@ -14,7 +14,7 @@ export default function Section({ id, title, children }: Props) {
       transition={{ duration: 1.5 }}
       id={id}
       aria-labelledby={`${id}-heading`}
-      className='snap-start min-h-[100dvh] flex flex-col items-center px-5 md:px-10 pt-20 md:pt-24 pb-16'
+      className='snap-start min-h-[100dvh] flex flex-col items-center px-5 md:px-10 pt-20 md:pt-24 pb-16 [&_:is(a,button,input,textarea)]:scroll-my-24'
     >
       <h2
         id={`${id}-heading`}
@@ -24,7 +24,7 @@ export default function Section({ id, title, children }: Props) {
       </h2>
 
       {/* A second stop, so a key press or wheel can't jump past the end of a section taller than the screen. */}
-      <div className='lg:snap-end lg:snap-always lg:scroll-mb-16 flex-1 w-full max-w-7xl flex flex-col items-center justify-center pt-8'>
+      <div className='[@media(pointer:fine)]:snap-end [@media(pointer:fine)]:snap-always [@media(pointer:fine)]:scroll-mb-16 flex-1 w-full max-w-7xl flex flex-col items-center justify-center pt-8'>
         {children}
       </div>
     </motion.section>

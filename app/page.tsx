@@ -75,7 +75,7 @@ export default async function Home() {
   return (
     <main
       role='main'
-      className='h-[calc(100dvh)] snap-y snap-mandatory z-0 overflow-x-hidden overflow-y-scroll scrollbar-thin md:scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-primary/60'
+      className='relative z-0 h-[calc(100dvh)] snap-y snap-mandatory overflow-x-hidden overflow-y-scroll scrollbar-thin md:scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-primary/60'
     >
       <Header socials={socials} />
 
@@ -92,7 +92,7 @@ export default async function Home() {
       <a
         href='#hero'
         aria-label='Back to top'
-        className='sticky bottom-1 z-10 block w-fit mx-auto rounded-full bg-[rgb(var(--background-rgb))] text-gray-500 hover:text-gray-300'
+        className='sticky bottom-1 z-10 block w-fit ml-auto mr-1 md:mr-6 rounded-full bg-[rgb(var(--background-rgb))] text-gray-500 hover:text-gray-300'
       >
         <ArrowUpCircleIcon className='h-10 w-10' aria-hidden='true' />
       </a>

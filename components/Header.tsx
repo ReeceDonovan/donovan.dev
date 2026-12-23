@@ -12,13 +12,13 @@ export default function Header({ socials }: Props) {
   return (
     <header
       role='banner'
-      className='sticky top-0 p-5 flex items-start justify-between max-w-7xl mx-auto z-20 xl:items-center bg-gradient-to-b from-[rgb(var(--background-rgb))] from-60% to-transparent'
+      className='sticky top-0 p-5 flex items-start justify-between max-w-7xl mx-auto z-20 xl:items-center pointer-events-none bg-gradient-to-b from-[rgb(var(--background-rgb))] from-60% to-transparent'
     >
       <motion.div
         initial={{ x: -500, opacity: 0, scale: 0.5 }}
         animate={{ x: 0, opacity: 1, scale: 1 }}
         transition={{ duration: 1.25 }}
-        className='flex flex-row items-center'
+        className='flex flex-row items-center pointer-events-auto'
       >
         {/* Social Icons */}
         {socials?.map((social) => (
@@ -37,7 +37,7 @@ export default function Header({ socials }: Props) {
         initial={{ x: 500, opacity: 0, scale: 0.5 }}
         animate={{ x: 0, opacity: 1, scale: 1 }}
         transition={{ duration: 1.25 }}
-        className='flex flex-row items-center text-gray-300 cursor-default'
+        className='flex flex-row items-center text-gray-300 cursor-default pointer-events-auto'
       >
         {/* Gallery Icon */}
         <SocialIcon
