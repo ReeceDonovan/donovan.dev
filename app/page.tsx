@@ -84,19 +84,9 @@ export default async function Home() {
       </section>
 
       <AboutSection info={pageInfo} />
-
-      <section id='experience' className='snap-center'>
-        <ExperienceSection experiences={experiences} />
-      </section>
-
-      <section id='skills' className='snap-start'>
-        <SkillSection skills={skills} />
-      </section>
-
-      <section id='projects' className='snap-start'>
-        <ProjectSection projects={projects} />
-      </section>
-
+      <ExperienceSection experiences={experiences} />
+      <SkillSection skills={skills} />
+      <ProjectSection projects={projects} />
       <ContactSection info={pageInfo} />
 
       <a

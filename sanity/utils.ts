@@ -39,7 +39,7 @@ export async function getProjects(): Promise<Project[]> {
 
 export async function getSkills(): Promise<Skill[]> {
   const skillsQuery = groq`
-    *[_type == "skill"]
+    *[_type == "skill"] | order(coalesce(progress, 0) desc)
   `;
 
   return sanityClient.fetch(skillsQuery);
