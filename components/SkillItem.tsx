@@ -3,37 +3,51 @@ import Image from 'next/image';
 import { urlForImage } from '@/sanity/lib/image';
 import { Skill } from '@/typings';
 
-interface SkillProps {
+type Props = {
   skill: Skill;
-}
+};
 
-export default function SkillItem({ skill }: SkillProps) {
+export default function SkillItem({ skill }: Props) {
   const skillLogoAltText = skill?.title ? `${skill.title} Logo` : 'Logo';
   const skillLogoUrl = urlForImage(skill?.image)
-    .size(256, 256)
+    .size(128, 128)
     .fit('min')
-    .pad(10)
+    .pad(6)
     .url();
 
   return (
-    <div className='relative flex flex-col items-center group'>
-      <figure className='relative flex cursor-pointer w-fit'>
+    <div
+      role='listitem'
+      className='group relative flex flex-col items-center gap-2 p-3 rounded-xl bg-[#292929] border border-white/5 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-default w-[84px] md:w-[96px] xl:w-[108px]'
+    >
+      <figure className='relative flex-shrink-0'>
         <Image
           src={skillLogoUrl}
           alt={skillLogoAltText}
-          width={256}
-          height={256}
-          className='rounded-full border border-gray-500 object-cover w-24 h-24 md:w-32 md:h-32 xl:w-40 xl:h-40 filter group-hover:grayscale transition duration-300 ease-in-out my-2'
+          width={128}
+          height={128}
+          className='w-10 h-10 md:w-12 md:h-12 object-contain rounded-lg group-hover:scale-110 transition-transform duration-300 ease-out'
         />
-
-        <figcaption className='absolute opacity-0 group-hover:opacity-90 transition duration-300 ease-in-out group-hover:bg-white group-hover:bg-opacity-60 h-24 w-24 md:w-32 md:h-32 xl:w-40 xl:h-40 rounded-full z-0 max-h-full max-w-full my-2'>
-          <div className='flex items-center justify-center h-full w-full'>
-            <p className='text-2xl font-bold text-black opacity-100'>
-              {skill?.title}
-            </p>
-          </div>
-        </figcaption>
+        <figcaption className='sr-only'>{skill?.title}</figcaption>
       </figure>
+
+      <p className='text-[10px] md:text-xs text-gray-400 group-hover:text-gray-200 text-center leading-tight transition-colors duration-300 font-medium truncate w-full px-0.5'>
+        {skill?.title}
+      </p>
+
+      <div
+        className='w-full h-0.5 rounded-full bg-white/10 overflow-hidden'
+        role='progressbar'
+        aria-valuenow={skill?.progress}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`${skill?.title} proficiency: ${skill?.progress}%`}
+      >
+        <div
+          className='h-full rounded-full bg-gradient-to-r from-primary/60 to-primary transition-all duration-700 ease-out'
+          style={{ width: `${skill?.progress ?? 0}%` }}
+        />
+      </div>
     </div>
   );
 }
