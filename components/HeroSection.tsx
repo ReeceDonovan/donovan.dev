@@ -50,7 +50,7 @@ export default function HeroSection({ info }: Props) {
           <Cursor cursorColor='#F92E99' />
         </h1>
 
-        <div className='pt-5'>
+        <div className='pt-5 flex flex-wrap justify-center gap-2 px-4'>
           <a href='#about' tabIndex={0} aria-label='About'>
             <button className='heroButton'>About Me</button>
           </a>

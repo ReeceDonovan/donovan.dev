@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import { Metadata, Viewport } from 'next';
 
 import AboutSection from '@/components/AboutSection';
 import ContactSection from '@/components/ContactSection';
@@ -16,6 +16,8 @@ import {
 } from '@/sanity/utils';
 import { ArrowUpCircleIcon } from '@heroicons/react/24/outline';
 
+export const revalidate = 86400; // 24 hours — portfolio content changes rarely
+
 const metadataValues = {
   title: 'Reece Donovan - Software Engineer & Computer Science Graduate',
   description:
@@ -30,12 +32,15 @@ const metadataValues = {
   email: 'reecedonovan99@gmail.com',
 };
 
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+};
+
 export const metadata: Metadata = {
   title: metadataValues.title,
   description: metadataValues.description,
   authors: [{ name: 'Reece Donovan', url: 'https://github.com/ReeceDonovan/' }],
   keywords: metadataValues.keywords,
-  colorScheme: 'dark',
   // Open Graph protocol metadata
   openGraph: {
     title: metadataValues.title,
@@ -70,7 +75,7 @@ export default async function Home() {
   return (
     <main
       role='main'
-      className='h-[calc(100dvh)] snap-y snap-mandatory z-0 overflow-x-hidden overflow-y-scroll scrollbar-thin md:scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-primary/60'
+      className='relative z-0 h-[calc(100dvh)] snap-y snap-mandatory overflow-x-hidden overflow-y-scroll scrollbar-thin md:scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-primary/60'
     >
       <Header socials={socials} />
 
@@ -78,35 +83,18 @@ export default async function Home() {
         <HeroSection info={pageInfo} />
       </section>
 
-      <section id='about' className='snap-center'>
-        <AboutSection info={pageInfo} />
-      </section>
+      <AboutSection info={pageInfo} />
+      <ExperienceSection experiences={experiences} />
+      <SkillSection skills={skills} />
+      <ProjectSection projects={projects} />
+      <ContactSection info={pageInfo} />
 
-      <section id='experience' className='snap-center'>
-        <ExperienceSection experiences={experiences} />
-      </section>
-
-      <section id='skills' className='snap-start'>
-        <SkillSection skills={skills} />
-      </section>
-
-      <section id='projects' className='snap-start'>
-        <ProjectSection projects={projects} />
-      </section>
-
-      <section id='contact' className='snap-start'>
-        <ContactSection info={pageInfo} />
-      </section>
-
-      <a href='#hero' tabIndex={0} aria-label='Back to top'>
-        <footer className='sticky bottom-0 w-full'>
-          <div className='flex items-center justify-center h-12'>
-            <ArrowUpCircleIcon
-              className='h-10 w-10 text-gray-500 hover:text-gray-700'
-              aria-label='Arrow pointing up'
-            />
-          </div>
-        </footer>
+      <a
+        href='#hero'
+        aria-label='Back to top'
+        className='sticky bottom-1 z-10 block w-fit ml-auto mr-1 md:mr-6 rounded-full bg-[rgb(var(--background-rgb))] text-gray-500 hover:text-gray-300'
+      >
+        <ArrowUpCircleIcon className='h-10 w-10' aria-hidden='true' />
       </a>
     </main>
   );

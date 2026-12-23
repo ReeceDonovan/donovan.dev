@@ -14,9 +14,12 @@ export default function Error({
   }, [error]);
 
   return (
-    <div>
-      <h2>Something went wrong!</h2>
-      <button onClick={() => reset()}>Try again</button>
+    <div className='flex flex-col items-center justify-center min-h-screen bg-gray-950 text-white'>
+      <h2 className='text-2xl font-semibold mb-4 text-gray-200'>Failed to load gallery.</h2>
+      <p className='text-gray-400 mb-8'>An error occurred loading the gallery. Please try again.</p>
+      <button onClick={() => reset()} className='heroButton text-gray-300 hover:text-primary'>
+        Try again
+      </button>
     </div>
   );
 }

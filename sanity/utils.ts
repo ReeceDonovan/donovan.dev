@@ -8,7 +8,7 @@ export async function getExperiences(): Promise<Experience[]> {
   const experiencesQuery = groq`
     *[_type == "experience"] | order(dateEnded desc, isCurrentPosition desc) {
       ...,
-      technologies[]->
+      "technologies": coalesce(technologies[defined(@->_id)]->, [])
     }
   `;
 
@@ -30,7 +30,7 @@ export async function getProjects(): Promise<Project[]> {
   const projectsQuery = groq`
     *[_type == "project"] {
       ...,
-      technologies[]->
+      "technologies": coalesce(technologies[defined(@->_id)]->, [])
     }
   `;
 
@@ -39,7 +39,7 @@ export async function getProjects(): Promise<Project[]> {
 
 export async function getSkills(): Promise<Skill[]> {
   const skillsQuery = groq`
-    *[_type == "skill"]
+    *[_type == "skill"] | order(coalesce(progress, 0) desc)
   `;
 
   return sanityClient.fetch(skillsQuery);

@@ -10,13 +10,13 @@ interface SanityBase {
 export interface Experience extends SanityBase {
   _type: 'experience';
   jobTitle: string;
-  companyImage: Image;
+  companyImage?: Image;
   company: string;
-  dateStarted: date;
-  dateEnded: date;
-  isCurrentPosition: boolean;
+  dateStarted?: string;
+  dateEnded?: string;
+  isCurrentPosition?: boolean;
   technologies: Skill[];
-  points: string[];
+  points?: string[];
   linkToCompany: string;
 }
 
@@ -26,7 +26,7 @@ export interface PageInfo extends SanityBase {
   role: string;
   heroImage: Image;
   backgroundInformation: string;
-  profilePicture: Image;
+  profilePicture?: Image;
   phoneNumber: string;
   email: string;
   address: string;
@@ -36,7 +36,7 @@ export interface PageInfo extends SanityBase {
 export interface Project extends SanityBase {
   _type: 'project';
   title: string;
-  image: Image;
+  image?: Image;
   summary: string;
   technologies: Skill[];
   linkToProject: string;
@@ -45,8 +45,8 @@ export interface Project extends SanityBase {
 export interface Skill extends SanityBase {
   _type: 'skill';
   title: string;
-  progress: number;
-  image: Image;
+  progress?: number;
+  image?: Image;
 }
 
 export interface Social extends SanityBase {

@@ -21,7 +21,7 @@ export default function ContactForm({ contactEmail: recipient }: Props) {
   } = useForm<Inputs>();
 
   const style =
-    'contactInput text-center md:text-left placeholder:text-center md:placeholder-left';
+    'contactInput text-center md:text-left placeholder:text-center md:placeholder:text-left';
 
   const onSubmit: SubmitHandler<Inputs> = (formData) => {
     const emailBody = `${
@@ -36,9 +36,9 @@ export default function ContactForm({ contactEmail: recipient }: Props) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className='flex flex-col space-y-2 w-fit mx-auto'
+      className='flex flex-col space-y-2 w-full mx-auto'
     >
-      <label className='hidden' htmlFor='name'>
+      <label className='sr-only' htmlFor='name'>
         Name
       </label>
       <input
@@ -49,7 +49,7 @@ export default function ContactForm({ contactEmail: recipient }: Props) {
         {...register('name')}
       />
 
-      <label className='hidden' htmlFor='email'>
+      <label className='sr-only' htmlFor='email'>
         Email
       </label>
       <input
@@ -61,22 +61,31 @@ export default function ContactForm({ contactEmail: recipient }: Props) {
       />
       {errors.email && <p>{errors.email.message}</p>}
 
+      <label className='sr-only' htmlFor='subject'>
+        Subject
+      </label>
       <input
+        id='subject'
         placeholder='Subject'
         className={style}
         type='text'
         {...register('subject')}
       />
 
+      <label className='sr-only' htmlFor='message'>
+        Message
+      </label>
       <textarea
+        id='message'
         placeholder='Message'
         className={style}
+        rows={5}
         {...register('message')}
       />
 
       <button
         type='submit'
-        className='bg-primary/60 hover:bg-primary/80 py-3 px-10 rounded-md text-black font-bold text-lg'
+        className='bg-primary hover:bg-primary/80 py-3 px-10 rounded-md text-black font-bold text-lg'
       >
         Submit
       </button>
