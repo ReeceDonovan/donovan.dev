@@ -23,8 +23,8 @@ export default function Section({ id, title, children }: Props) {
         {title}
       </h2>
 
-      {/* A second stop, so a key press or wheel can't jump past the end of a section taller than the screen. */}
-      <div className='[@media(pointer:fine)]:snap-end [@media(pointer:fine)]:snap-always [@media(pointer:fine)]:scroll-mb-16 flex-1 w-full max-w-7xl flex flex-col items-center justify-center pt-8'>
+      {/* A second stop, for sections taller than the screen. Without it, keys and wheels skip the end, and Safari can't rest at the bottom of the page. */}
+      <div className='snap-end snap-always scroll-mb-16 flex-1 w-full max-w-7xl flex flex-col items-center justify-center pt-8'>
         {children}
       </div>
     </motion.section>
