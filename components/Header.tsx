@@ -12,7 +12,7 @@ export default function Header({ socials }: Props) {
   return (
     <header
       role='banner'
-      className='sticky top-0 p-5 flex items-start justify-between max-w-7xl mx-auto z-20 xl:items-center'
+      className='sticky top-0 p-5 flex items-start justify-between max-w-7xl mx-auto z-20 xl:items-center bg-gradient-to-b from-[rgb(var(--background-rgb))] from-60% to-transparent'
     >
       <motion.div
         initial={{ x: -500, opacity: 0, scale: 0.5 }}

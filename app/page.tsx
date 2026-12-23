@@ -83,9 +83,7 @@ export default async function Home() {
         <HeroSection info={pageInfo} />
       </section>
 
-      <section id='about' className='snap-center'>
-        <AboutSection info={pageInfo} />
-      </section>
+      <AboutSection info={pageInfo} />
 
       <section id='experience' className='snap-center'>
         <ExperienceSection experiences={experiences} />
@@ -99,19 +97,14 @@ export default async function Home() {
         <ProjectSection projects={projects} />
       </section>
 
-      <section id='contact' className='snap-start'>
-        <ContactSection info={pageInfo} />
-      </section>
+      <ContactSection info={pageInfo} />
 
-      <a href='#hero' tabIndex={0} aria-label='Back to top'>
-        <footer className='sticky bottom-0 w-full'>
-          <div className='flex items-center justify-center h-12'>
-            <ArrowUpCircleIcon
-              className='h-10 w-10 text-gray-500 hover:text-gray-700'
-              aria-label='Arrow pointing up'
-            />
-          </div>
-        </footer>
+      <a
+        href='#hero'
+        aria-label='Back to top'
+        className='sticky bottom-1 z-10 block w-fit mx-auto rounded-full bg-[rgb(var(--background-rgb))] text-gray-500 hover:text-gray-300'
+      >
+        <ArrowUpCircleIcon className='h-10 w-10' aria-hidden='true' />
       </a>
     </main>
   );
